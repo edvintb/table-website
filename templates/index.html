@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Table Seat Booking</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1 id="quoteText">Book Your Seat</h1>
+        <p id="quoteAuthor"></p>
+        <div class="name-input-section">
+            <input type="text" id="nameField" placeholder="Name (required)" maxlength="50" required autofocus>
+        </div>
+        <div class="table-layout">
+            <!-- Top seat -->
+            <div class="top-seat">
+                <div class="seat-wrapper">
+                    <div class="seat{% if seat_state['1']['selected'] %} selected{% endif %}" data-seat="1">1</div>
+                    {% if seat_state['1']['selected'] and seat_state['1']['name'] %}
+                        <div class="seat-name">{{ seat_state['1']['name'] }}</div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Middle section: left seats, table, right seats -->
+            <div class="middle-section">
+                <!-- Left seats -->
+                <div class="side-seats left-seats">
+                    {% for seat_num in range(2, 2 + ((total_seats - 2) // 2)) %}
+                        <div class="seat-wrapper">
+                            <div class="seat{% if seat_state[seat_num|string]['selected'] %} selected{% endif %}" data-seat="{{ seat_num }}">{{ seat_num }}</div>
+                            {% if seat_state[seat_num|string]['selected'] and seat_state[seat_num|string]['name'] %}
+                                <div class="seat-name">{{ seat_state[seat_num|string]['name'] }}</div>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                </div>
+
+                <!-- Table rectangle -->
+                <div class="table-rectangle"></div>
+
+                <!-- Right seats -->
+                <div class="side-seats right-seats">
+                    {% for seat_num in range(2 + ((total_seats - 2) // 2), total_seats) %}
+                        <div class="seat-wrapper">
+                            <div class="seat{% if seat_state[seat_num|string]['selected'] %} selected{% endif %}" data-seat="{{ seat_num }}">{{ seat_num }}</div>
+                            {% if seat_state[seat_num|string]['selected'] and seat_state[seat_num|string]['name'] %}
+                                <div class="seat-name">{{ seat_state[seat_num|string]['name'] }}</div>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Bottom seat -->
+            <div class="bottom-seat">
+                <div class="seat-wrapper">
+                    <div class="seat{% if seat_state[total_seats|string]['selected'] %} selected{% endif %}" data-seat="{{ total_seats }}">{{ total_seats }}</div>
+                    {% if seat_state[total_seats|string]['selected'] and seat_state[total_seats|string]['name'] %}
+                        <div class="seat-name">{{ seat_state[total_seats|string]['name'] }}</div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        <div class="legend">
+            <div class="legend-item">
+                <div class="legend-seat available"></div>
+                <span>Available</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-seat booked"></div>
+                <span>Not Available</span>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
